@@ -1,0 +1,3690 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elite Sport Club — Gómez Palacio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;700&family=Oswald:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --red: #d72c2c;
+        --red-dark: #a31e1e;
+        --red-glow: rgba(215, 44, 44, 0.18);
+        --black: #0d0d0d;
+        --dark1: #131313;
+        --dark2: #1b1b1b;
+        --dark3: #242424;
+        --gray: #6b6b6b;
+        --gray2: #3a3a3a;
+        --silver: #adadad;
+        --white: #f5f5f5;
+        --pure: #ffffff;
+        --success: #22c55e;
+        --warn: #f59e0b;
+        --danger: #ef4444;
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--black);
+        color: var(--white);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--dark1);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--red);
+        border-radius: 3px;
+      }
+
+      /* LAYOUT */
+      #sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 240px;
+        background: var(--dark1);
+        border-right: 1px solid var(--dark3);
+        z-index: 900;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      #main {
+        margin-left: 240px;
+        min-height: 100vh;
+      }
+
+      /* SIDEBAR */
+      .sb-logo {
+        padding: 24px 20px;
+        border-bottom: 1px solid var(--dark3);
+        position: relative;
+        overflow: hidden;
+      }
+      .sb-logo::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--red);
+      }
+      .sb-logo-main {
+        font-family: "Anton", sans-serif;
+        font-size: 22px;
+        letter-spacing: 3px;
+        color: var(--pure);
+        line-height: 1;
+      }
+      .sb-logo-main span {
+        color: var(--red);
+      }
+      .sb-logo-sub {
+        font-size: 10px;
+        color: var(--gray);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+      .sb-section {
+        padding: 20px 16px 6px;
+        font-size: 9px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gray2);
+        font-weight: 700;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 10px 18px;
+        margin: 2px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--silver);
+        transition:
+          background 0.15s,
+          color 0.15s;
+        user-select: none;
+      }
+      .nav-link:hover {
+        background: var(--dark3);
+        color: var(--white);
+      }
+      .nav-link.active {
+        background: var(--red);
+        color: var(--pure);
+        font-weight: 700;
+      }
+      .nav-link .ni {
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+      }
+      .sb-bottom {
+        margin-top: auto;
+        padding: 16px 20px;
+        border-top: 1px solid var(--dark3);
+      }
+      .sb-addr {
+        font-size: 11px;
+        color: var(--gray);
+        line-height: 1.6;
+      }
+      .sb-addr strong {
+        color: var(--silver);
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      /* TOPBAR */
+      .topbar {
+        height: 58px;
+        background: var(--dark1);
+        border-bottom: 1px solid var(--dark3);
+        padding: 0 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 800;
+      }
+      .topbar-title {
+        font-family: "Oswald", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      /* BUTTONS */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 22px;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        transition: all 0.2s;
+      }
+      .btn-red {
+        background: var(--red);
+        color: var(--pure);
+      }
+      .btn-red:hover {
+        background: var(--red-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 20px var(--red-glow);
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--dark3);
+        color: var(--silver);
+      }
+      .btn-outline:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .btn-ghost {
+        background: var(--dark3);
+        color: var(--silver);
+        border: none;
+      }
+      .btn-ghost:hover {
+        background: var(--gray2);
+        color: var(--white);
+      }
+      .btn-sm {
+        padding: 5px 14px;
+        font-size: 11px;
+      }
+
+      /* PAGES */
+      .page {
+        display: none;
+        padding: 28px;
+        animation: fadein 0.3s ease;
+      }
+      .page.active {
+        display: block;
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* STAT CARDS */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .stat-card {
+        background: var(--dark2);
+        border: 1px solid var(--dark3);
+        border-radius: 8px;
+        padding: 22px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .stat-card:hover {
+        border-color: var(--red);
+        transform: translateY(-2px);
+      }
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        bottom: 0;
+        background: var(--red);
+      }
+      .stat-icon {
+        font-size: 24px;
+        margin-bottom: 14px;
+      }
+      .stat-val {
+        font-family: "Anton", sans-serif;
+        font-size: 38px;
+        color: var(--red);
+        line-height: 1;
+        letter-spacing: 1px;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 4px;
+      }
+      .stat-sub {
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .stat-sub.up {
+        color: var(--success);
+      }
+      .stat-sub.warn {
+        color: var(--warn);
+      }
+
+      /* CARDS */
+      .card {
+        background: var(--dark2);
+        border: 1px solid var(--dark3);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+      .card-head {
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--dark3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .card-title {
+        font-family: "Oswald", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .card-body {
+        padding: 22px;
+      }
+
+      /* TABLE */
+      .tbl-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        padding: 10px 16px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gray);
+        border-bottom: 1px solid var(--dark3);
+        white-space: nowrap;
+      }
+      td {
+        padding: 12px 16px;
+        font-size: 13px;
+        border-bottom: 1px solid #1c1c1c;
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(215, 44, 44, 0.04);
+      }
+
+      /* BADGES */
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 3px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .b-active {
+        background: rgba(34, 197, 94, 0.12);
+        color: #22c55e;
+      }
+      .b-expired {
+        background: rgba(239, 68, 68, 0.12);
+        color: #ef4444;
+      }
+      .b-soon {
+        background: rgba(245, 158, 11, 0.12);
+        color: #f59e0b;
+      }
+      .b-red {
+        background: rgba(215, 44, 44, 0.15);
+        color: var(--red);
+      }
+
+      /* AVATAR */
+      .av {
+        width: 34px;
+        height: 34px;
+        border-radius: 4px;
+        background: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Anton", sans-serif;
+        font-size: 13px;
+        color: var(--pure);
+        flex-shrink: 0;
+      }
+      .mem-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .mem-name {
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .mem-id {
+        font-size: 10px;
+        color: var(--gray);
+      }
+
+      /* FORMS */
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .fg label {
+        font-size: 10px;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+      }
+      .fg input,
+      .fg select,
+      .fg textarea {
+        background: var(--dark3);
+        border: 1px solid var(--gray2);
+        border-radius: 4px;
+        padding: 10px 13px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .fg input:focus,
+      .fg select:focus,
+      .fg textarea:focus {
+        border-color: var(--red);
+      }
+      .fg select option {
+        background: var(--dark2);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .fg.full {
+        grid-column: 1/-1;
+      }
+
+      /* MODAL */
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.88);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--dark2);
+        border: 1px solid var(--gray2);
+        border-top: 3px solid var(--red);
+        border-radius: 8px;
+        width: 100%;
+        max-width: 580px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: popup 0.25s ease;
+      }
+      @keyframes popup {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .modal-head {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--dark3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .modal-head h2 {
+        font-family: "Oswald", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .modal-x {
+        background: none;
+        border: none;
+        color: var(--gray);
+        font-size: 22px;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .modal-x:hover {
+        color: var(--red);
+      }
+      .modal-body {
+        padding: 24px;
+      }
+      .modal-foot {
+        padding: 16px 24px;
+        border-top: 1px solid var(--dark3);
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      /* PROGRESS */
+      .prog {
+        background: var(--dark3);
+        border-radius: 2px;
+        height: 5px;
+        margin-top: 6px;
+      }
+      .prog-fill {
+        height: 100%;
+        border-radius: 2px;
+        background: var(--red);
+        transition: width 0.6s;
+      }
+
+      /* TABS */
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--dark3);
+        margin-bottom: 22px;
+      }
+      .tab {
+        padding: 11px 22px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        color: var(--gray);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .tab.active {
+        color: var(--red);
+        border-bottom-color: var(--red);
+      }
+      .tab:hover:not(.active) {
+        color: var(--silver);
+      }
+
+      /* SEARCH */
+      .search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--dark2);
+        border: 1px solid var(--dark3);
+        border-radius: 4px;
+        padding: 0 14px;
+      }
+      .search-wrap input {
+        background: transparent;
+        border: none;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        padding: 10px 0;
+        flex: 1;
+        outline: none;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 40px;
+        overflow: hidden;
+        background: var(--black);
+        margin: -28px -28px 0;
+      }
+      .hero-lines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          repeating-linear-gradient(
+            90deg,
+            rgba(215, 44, 44, 0.04) 0px,
+            rgba(215, 44, 44, 0.04) 1px,
+            transparent 1px,
+            transparent 80px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(215, 44, 44, 0.04) 0px,
+            rgba(215, 44, 44, 0.04) 1px,
+            transparent 1px,
+            transparent 80px
+          );
+      }
+      .hero-glow {
+        position: absolute;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(215, 44, 44, 0.15) 0%,
+          transparent 65%
+        );
+        pointer-events: none;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--gray2);
+        padding: 6px 18px;
+        border-radius: 2px;
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--silver);
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-tag span {
+        color: var(--red);
+      }
+      .hero h1 {
+        font-family: "Anton", sans-serif;
+        font-size: clamp(80px, 13vw, 160px);
+        letter-spacing: 6px;
+        line-height: 0.88;
+        color: var(--pure);
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 0 80px rgba(215, 44, 44, 0.3);
+      }
+      .hero h1 em {
+        color: var(--red);
+        font-style: normal;
+      }
+      .hero-sub {
+        font-family: "Oswald", sans-serif;
+        font-size: clamp(18px, 3vw, 32px);
+        letter-spacing: 10px;
+        color: var(--silver);
+        text-transform: uppercase;
+        margin-top: 12px;
+        margin-bottom: 32px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-desc {
+        font-size: 15px;
+        color: var(--gray);
+        max-width: 500px;
+        line-height: 1.8;
+        margin-bottom: 40px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 48px;
+        margin-top: 64px;
+        position: relative;
+        z-index: 1;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hs-item {
+        text-align: center;
+      }
+      .hs-val {
+        font-family: "Anton", sans-serif;
+        font-size: 44px;
+        color: var(--red);
+        letter-spacing: 2px;
+        line-height: 1;
+      }
+      .hs-lbl {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gray);
+        margin-top: 4px;
+      }
+
+      /* PLANES */
+      .planes-section {
+        padding: 60px 40px;
+        background: var(--dark1);
+        margin: 0 -28px;
+      }
+      .planes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        max-width: 860px;
+        margin: 40px auto 0;
+      }
+      .plan-card {
+        background: var(--dark2);
+        border: 1px solid var(--dark3);
+        border-radius: 8px;
+        padding: 32px 28px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .plan-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--red);
+      }
+      .plan-card.featured {
+        border-color: var(--red);
+      }
+      .plan-card.featured::before {
+        content: "MÁS POPULAR";
+        position: absolute;
+        top: 16px;
+        right: -28px;
+        background: var(--red);
+        color: white;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        padding: 4px 36px;
+        transform: rotate(45deg);
+      }
+      .plan-name {
+        font-family: "Anton", sans-serif;
+        font-size: 28px;
+        letter-spacing: 3px;
+        color: var(--silver);
+      }
+      .plan-price {
+        font-family: "Anton", sans-serif;
+        font-size: 64px;
+        color: var(--red);
+        line-height: 1.1;
+        margin: 16px 0 4px;
+      }
+      .plan-period {
+        font-size: 12px;
+        color: var(--gray);
+        margin-bottom: 24px;
+      }
+
+      /* GALLERY */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 200px 200px;
+        gap: 10px;
+      }
+      .gal-item {
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--dark3);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        border: 1px solid var(--dark3);
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .gal-item:hover {
+        transform: scale(1.01);
+      }
+      .gal-item:first-child {
+        grid-row: 1/3;
+      }
+      .gal-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 16px 14px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* SCHEDULE */
+      .sched-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+      }
+      .day-col {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .day-hdr {
+        text-align: center;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gray);
+        font-weight: 700;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--dark3);
+      }
+      .cls-block {
+        border: 1px solid var(--dark3);
+        border-radius: 5px;
+        padding: 10px;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          transform 0.15s;
+        position: relative;
+        overflow: hidden;
+        background: var(--dark2);
+      }
+      .cls-block:hover {
+        border-color: var(--red);
+        transform: translateY(-2px);
+        background: #1e1212;
+      }
+      .cls-block::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--red);
+      }
+      .cls-block.yoga::before {
+        background: #9b59b6;
+      }
+      .cls-block.cardio::before {
+        background: #e74c3c;
+      }
+      .cls-block.cycling::before {
+        background: #3498db;
+      }
+      .cls-block.box::before {
+        background: #e67e22;
+      }
+      .cls-block.pilates::before {
+        background: #1abc9c;
+      }
+      .cls-block.reserved {
+        border-color: var(--red);
+        background: rgba(215, 44, 44, 0.08);
+      }
+      .cls-name {
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .cls-time {
+        font-size: 10px;
+        color: var(--gray);
+        margin-top: 2px;
+      }
+      .cls-trainer {
+        font-size: 10px;
+        color: var(--silver);
+        margin-top: 2px;
+      }
+
+      /* TRAINERS */
+      .trainers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+      }
+      .tr-card {
+        background: var(--dark2);
+        border: 1px solid var(--dark3);
+        border-radius: 8px;
+        padding: 24px;
+        text-align: center;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .tr-card:hover {
+        border-color: var(--red);
+        transform: translateY(-3px);
+      }
+      .tr-av {
+        width: 64px;
+        height: 64px;
+        border-radius: 6px;
+        background: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Anton", sans-serif;
+        font-size: 24px;
+        color: white;
+        margin: 0 auto 14px;
+      }
+      .tr-name {
+        font-family: "Oswald", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .tr-role {
+        font-size: 10px;
+        color: var(--red);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 4px 0 10px;
+      }
+      .tr-spec {
+        font-size: 12px;
+        color: var(--gray);
+        line-height: 1.7;
+      }
+
+      /* PORTAL */
+      .membership-strip {
+        background: var(--dark2);
+        border: 1px solid var(--red);
+        border-radius: 8px;
+        padding: 26px 28px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 22px;
+      }
+      .membership-strip::before {
+        content: "";
+        position: absolute;
+        right: -50px;
+        top: -50px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(215, 44, 44, 0.12),
+          transparent
+        );
+      }
+      .ms-type {
+        font-family: "Anton", sans-serif;
+        font-size: 32px;
+        letter-spacing: 4px;
+        color: var(--red);
+      }
+      .ms-days {
+        font-family: "Anton", sans-serif;
+        font-size: 52px;
+        color: var(--white);
+        line-height: 1;
+      }
+
+      /* RUTINAS */
+      .rut-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .rut-card {
+        background: var(--dark2);
+        border: 1px solid var(--dark3);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .rut-card:hover {
+        border-color: var(--red);
+      }
+      .rut-head {
+        background: var(--dark3);
+        padding: 14px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .rut-name {
+        font-family: "Oswald", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .rut-body {
+        padding: 16px 18px;
+      }
+      .rut-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 6px 0;
+        border-bottom: 1px solid #1e1e1e;
+      }
+      .rut-row:last-child {
+        border: none;
+      }
+      .rut-row span:first-child {
+        color: var(--gray);
+      }
+      .rut-row span:last-child {
+        font-weight: 600;
+      }
+
+      /* SETUP */
+      .setup-box {
+        background: linear-gradient(135deg, #1a0a0a, var(--dark2));
+        border: 1px solid var(--red);
+        border-radius: 8px;
+        padding: 28px;
+        margin-bottom: 24px;
+      }
+      .setup-box h3 {
+        font-family: "Oswald", sans-serif;
+        font-size: 18px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--red);
+        margin-bottom: 8px;
+      }
+      .setup-box p {
+        font-size: 13px;
+        color: var(--gray);
+        line-height: 1.8;
+        margin-bottom: 18px;
+      }
+      .input-row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+      }
+      .input-row .fg {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      /* NOTIF */
+      .notif {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        background: var(--dark2);
+        border: 1px solid var(--red);
+        border-radius: 6px;
+        padding: 13px 18px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 13px;
+        font-weight: 500;
+        z-index: 9999;
+        animation: slin 0.3s ease;
+        max-width: 300px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      }
+      @keyframes slin {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* DB dot */
+      .db-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse 2s infinite;
+        display: inline-block;
+      }
+      .db-dot.off {
+        background: var(--gray2);
+        animation: none;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* HAMBURGER */
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--white);
+        font-size: 20px;
+        cursor: pointer;
+      }
+      @media (max-width: 860px) {
+        #sidebar {
+          transform: translateX(-240px);
+        }
+        #sidebar.open {
+          transform: none;
+        }
+        #main {
+          margin-left: 0;
+        }
+        .hamburger {
+          display: block;
+        }
+        .sched-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: auto;
+        }
+        .gal-item:first-child {
+          grid-row: auto;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <nav id="sidebar">
+      <div class="sb-logo">
+        <div class="sb-logo-main"><span>ELITE</span> SPORT</div>
+        <div class="sb-logo-sub">Club · Gómez Palacio</div>
+      </div>
+      <div class="sb-section">Público</div>
+      <div class="nav-link active" onclick="nav('inicio')">
+        <span class="ni">🏠</span> Inicio
+      </div>
+      <div class="nav-link" onclick="nav('galeria')">
+        <span class="ni">📸</span> Galería & Info
+      </div>
+      <div class="nav-link" onclick="nav('horarios')">
+        <span class="ni">📅</span> Horarios
+      </div>
+      <div class="nav-link" onclick="nav('portal')">
+        <span class="ni">👤</span> Portal Cliente
+      </div>
+      <div class="sb-section">Administración</div>
+      <div class="nav-link" onclick="nav('dashboard')">
+        <span class="ni">📊</span> Dashboard
+      </div>
+      <div class="nav-link" onclick="nav('miembros')">
+        <span class="ni">👥</span> Miembros
+      </div>
+      <div class="nav-link" onclick="nav('pagos')">
+        <span class="ni">💰</span> Pagos
+      </div>
+      <div class="nav-link" onclick="nav('entrenadores')">
+        <span class="ni">🏋️</span> Entrenadores
+      </div>
+      <div class="nav-link" onclick="nav('rutinas')">
+        <span class="ni">📋</span> Rutinas
+      </div>
+      <div class="nav-link" onclick="nav('config')">
+        <span class="ni">⚙️</span> Config. Base de Datos
+      </div>
+      <div class="sb-bottom">
+        <div class="sb-addr">
+          <strong>Elite Sport Club</strong>Av. Ingenieros 723, Filadelfia<br />Gómez
+          Palacio, Dgo.<br /><span style="color: var(--red)">★★★★★ 5.0</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div id="main">
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <button
+            class="hamburger"
+            onclick="
+              document.getElementById('sidebar').classList.toggle('open')
+            "
+          >
+            ☰
+          </button>
+          <span class="topbar-title" id="page-title">Inicio</span>
+        </div>
+        <div class="topbar-right">
+          <span
+            style="
+              font-size: 11px;
+              color: var(--gray);
+              display: flex;
+              align-items: center;
+              gap: 6px;
+            "
+          >
+            <span id="db-dot" class="db-dot off"></span>
+            <span id="db-text">Sin BD</span>
+          </span>
+          <button class="btn btn-red btn-sm" onclick="openMod('mod-miembro')">
+            + Miembro
+          </button>
+        </div>
+      </div>
+
+      <!-- PAGE: INICIO -->
+      <div id="page-inicio" class="page active">
+        <div class="hero">
+          <div class="hero-lines"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-tag">
+            ⭐ 5.0 · <span>Gómez Palacio, Durango</span>
+          </div>
+          <h1><em>ELITE</em><br />SPORT</h1>
+          <div class="hero-sub">CLUB</div>
+          <p class="hero-desc">
+            Entrenamiento de alto rendimiento. Equipos profesionales, clases
+            grupales y entrenadores certificados en el corazón de Gómez Palacio.
+          </p>
+          <div class="hero-ctas">
+            <button
+              class="btn btn-red"
+              style="padding: 13px 36px; font-size: 14px"
+              onclick="nav('portal')"
+            >
+              Soy Miembro
+            </button>
+            <button
+              class="btn btn-outline"
+              style="padding: 13px 36px; font-size: 14px"
+              onclick="nav('horarios')"
+            >
+              Ver Horarios
+            </button>
+            <button
+              class="btn btn-ghost"
+              style="padding: 13px 36px; font-size: 14px"
+              onclick="nav('galeria')"
+            >
+              Galería
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="hs-item">
+              <div class="hs-val">247</div>
+              <div class="hs-lbl">Miembros</div>
+            </div>
+            <div class="hs-item">
+              <div class="hs-val">8</div>
+              <div class="hs-lbl">Entrenadores</div>
+            </div>
+            <div class="hs-item">
+              <div class="hs-val">12</div>
+              <div class="hs-lbl">Clases/Semana</div>
+            </div>
+            <div class="hs-item">
+              <div class="hs-val">5★</div>
+              <div class="hs-lbl">Calificación</div>
+            </div>
+          </div>
+        </div>
+        <div class="planes-section">
+          <div style="text-align: center">
+            <div
+              style="
+                font-family: &quot;Anton&quot;, sans-serif;
+                font-size: 46px;
+                letter-spacing: 4px;
+              "
+            >
+              PLANES <em style="color: var(--red)">& PRECIOS</em>
+            </div>
+            <div
+              style="
+                font-size: 13px;
+                color: var(--gray);
+                margin-top: 8px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+              "
+            >
+              Elige el plan perfecto para ti
+            </div>
+          </div>
+          <div class="planes-grid">
+            <div class="plan-card">
+              <div class="plan-name">MENSUAL</div>
+              <div class="plan-price">$450</div>
+              <div class="plan-period">por mes</div>
+              <button
+                class="btn btn-outline"
+                style="width: 100%"
+                onclick="openMod('mod-miembro')"
+              >
+                Inscribirse
+              </button>
+            </div>
+            <div class="plan-card featured">
+              <div class="plan-name" style="color: var(--red)">TRIMESTRAL</div>
+              <div class="plan-price">$1,200</div>
+              <div class="plan-period">3 meses · ahorras $150</div>
+              <button
+                class="btn btn-red"
+                style="width: 100%"
+                onclick="openMod('mod-miembro')"
+              >
+                Inscribirse
+              </button>
+            </div>
+            <div class="plan-card">
+              <div class="plan-name">ANUAL</div>
+              <div class="plan-price">$4,200</div>
+              <div class="plan-period">12 meses · ahorras $1,200</div>
+              <button
+                class="btn btn-outline"
+                style="width: 100%"
+                onclick="openMod('mod-miembro')"
+              >
+                Inscribirse
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: GALERÍA -->
+      <div id="page-galeria" class="page">
+        <div class="card" style="margin-bottom: 24px">
+          <div class="card-head">
+            <span class="card-title">📍 Información del Gym</span>
+          </div>
+          <div class="card-body">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 24px;
+                flex-wrap: wrap;
+              "
+            >
+              <div>
+                <div
+                  style="
+                    font-size: 10px;
+                    color: var(--gray);
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    margin-bottom: 6px;
+                  "
+                >
+                  Dirección
+                </div>
+                <div style="font-size: 14px; font-weight: 600">
+                  Av. Ingenieros 723
+                </div>
+                <div style="font-size: 13px; color: var(--silver)">
+                  Filadelfia, 35010<br />Gómez Palacio, Dgo.
+                </div>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-size: 10px;
+                    color: var(--gray);
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    margin-bottom: 6px;
+                  "
+                >
+                  Horario
+                </div>
+                <div style="font-size: 14px; font-weight: 600">
+                  Lun–Vie: 5:30AM – 10:00PM
+                </div>
+                <div style="font-size: 13px; color: var(--silver)">
+                  Sábado: 7:00AM – 8:00PM<br />Domingo: 8:00AM – 2:00PM
+                </div>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-size: 10px;
+                    color: var(--gray);
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    margin-bottom: 6px;
+                  "
+                >
+                  Calificación Google
+                </div>
+                <div
+                  style="
+                    font-family: &quot;Anton&quot;, sans-serif;
+                    font-size: 42px;
+                    color: var(--red);
+                    line-height: 1;
+                  "
+                >
+                  5.0
+                </div>
+                <div
+                  style="color: var(--warn); font-size: 18px; margin-top: 2px"
+                >
+                  ★★★★★
+                </div>
+                <div
+                  style="font-size: 12px; color: var(--gray); margin-top: 4px"
+                >
+                  4 reseñas verificadas
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">📸 Galería</span
+            ><button
+              class="btn btn-outline btn-sm"
+              onclick="notif('📸', 'Función disponible con Supabase Storage')"
+            >
+              + Agregar Foto
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="gallery-grid">
+              <div
+                class="gal-item"
+                style="background: linear-gradient(135deg, #1a0808, #2a0f0f)"
+              >
+                <span>🏋️</span>
+                <div class="gal-label">Área de Pesas</div>
+              </div>
+              <div
+                class="gal-item"
+                style="background: linear-gradient(135deg, #200808, #1a0505)"
+              >
+                <span>🥊</span>
+                <div class="gal-label">Ring de Box</div>
+              </div>
+              <div
+                class="gal-item"
+                style="background: linear-gradient(135deg, #080820, #050518)"
+              >
+                <span>🚴</span>
+                <div class="gal-label">Sala Cycling</div>
+              </div>
+              <div
+                class="gal-item"
+                style="background: linear-gradient(135deg, #081808, #051305)"
+              >
+                <span>🧘</span>
+                <div class="gal-label">Yoga & Pilates</div>
+              </div>
+              <div
+                class="gal-item"
+                style="background: linear-gradient(135deg, #181818, #111)"
+              >
+                <span>🏃</span>
+                <div class="gal-label">Zona Cardio</div>
+              </div>
+            </div>
+            <p
+              style="
+                margin-top: 14px;
+                font-size: 12px;
+                color: var(--gray);
+                text-align: center;
+              "
+            >
+              💡 Conecta Supabase en "Config. Base de Datos" para subir fotos
+              reales
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: HORARIOS -->
+      <div id="page-horarios" class="page">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+          "
+        >
+          <div style="display: flex; gap: 14px; flex-wrap: wrap">
+            <span
+              style="
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+              "
+              ><span
+                style="
+                  width: 10px;
+                  height: 3px;
+                  background: var(--red);
+                  border-radius: 1px;
+                  display: inline-block;
+                "
+              ></span
+              >Fuerza</span
+            >
+            <span
+              style="
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+              "
+              ><span
+                style="
+                  width: 10px;
+                  height: 3px;
+                  background: #e74c3c;
+                  border-radius: 1px;
+                  display: inline-block;
+                "
+              ></span
+              >Cardio</span
+            >
+            <span
+              style="
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+              "
+              ><span
+                style="
+                  width: 10px;
+                  height: 3px;
+                  background: #3498db;
+                  border-radius: 1px;
+                  display: inline-block;
+                "
+              ></span
+              >Cycling</span
+            >
+            <span
+              style="
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+              "
+              ><span
+                style="
+                  width: 10px;
+                  height: 3px;
+                  background: #9b59b6;
+                  border-radius: 1px;
+                  display: inline-block;
+                "
+              ></span
+              >Yoga</span
+            >
+            <span
+              style="
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+              "
+              ><span
+                style="
+                  width: 10px;
+                  height: 3px;
+                  background: #e67e22;
+                  border-radius: 1px;
+                  display: inline-block;
+                "
+              ></span
+              >Box</span
+            >
+            <span
+              style="
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+              "
+              ><span
+                style="
+                  width: 10px;
+                  height: 3px;
+                  background: #1abc9c;
+                  border-radius: 1px;
+                  display: inline-block;
+                "
+              ></span
+              >Pilates</span
+            >
+          </div>
+          <button class="btn btn-red btn-sm" onclick="openMod('mod-clase')">
+            + Clase
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">📅 Horario Semanal</span
+            ><span style="font-size: 12px; color: var(--gray)"
+              >Clic para reservar</span
+            >
+          </div>
+          <div class="card-body">
+            <div class="sched-grid" id="sched-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: PORTAL CLIENTE -->
+      <div id="page-portal" class="page">
+        <div
+          id="client-login-box"
+          style="max-width: 400px; margin: 0 auto; padding-top: 20px"
+        >
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">🔐 Acceso Miembro</span>
+            </div>
+            <div class="card-body">
+              <div class="fg" style="margin-bottom: 14px">
+                <label>ID de Membresía</label
+                ><input type="text" id="cl-id" placeholder="ESC-001" />
+              </div>
+              <div class="fg" style="margin-bottom: 22px">
+                <label>Contraseña</label
+                ><input type="password" id="cl-pw" placeholder="••••••••" />
+              </div>
+              <button
+                class="btn btn-red"
+                style="width: 100%; padding: 12px; font-size: 14px"
+                onclick="clientLogin()"
+              >
+                Ingresar
+              </button>
+              <p
+                style="
+                  font-size: 11px;
+                  color: var(--gray);
+                  text-align: center;
+                  margin-top: 14px;
+                "
+              >
+                Demo: ID ESC-001 · cualquier contraseña
+              </p>
+            </div>
+          </div>
+        </div>
+        <div id="client-panel" style="display: none">
+          <div class="membership-strip">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 12px;
+              "
+            >
+              <div>
+                <div
+                  style="
+                    font-size: 10px;
+                    color: var(--gray);
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    margin-bottom: 4px;
+                  "
+                >
+                  Tu Membresía
+                </div>
+                <div class="ms-type">TRIMESTRAL</div>
+              </div>
+              <span
+                class="badge b-active"
+                style="font-size: 12px; padding: 6px 14px"
+                >Activa</span
+              >
+            </div>
+            <div style="margin-top: 18px">
+              <div style="font-size: 12px; color: var(--gray)">
+                Días restantes
+              </div>
+              <div class="ms-days">
+                42 <span style="font-size: 18px; color: var(--gray)">días</span>
+              </div>
+              <div class="prog">
+                <div class="prog-fill" style="width: 47%"></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 11px;
+                  color: var(--gray);
+                  margin-top: 6px;
+                "
+              >
+                <span>Inicio: 15 Feb 2025</span><span>Vence: 15 May 2025</span>
+              </div>
+            </div>
+          </div>
+          <div class="tabs">
+            <div class="tab active" onclick="cTab(this, 'ct-info')">
+              👤 Mi Info
+            </div>
+            <div class="tab" onclick="cTab(this, 'ct-rutina')">
+              💪 Mi Rutina
+            </div>
+            <div class="tab" onclick="cTab(this, 'ct-pagos')">💰 Mis Pagos</div>
+          </div>
+          <div id="ct-info">
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">Perfil</span>
+              </div>
+              <div class="card-body">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+                    margin-bottom: 20px;
+                  "
+                >
+                  <div
+                    class="av"
+                    style="
+                      width: 56px;
+                      height: 56px;
+                      font-size: 20px;
+                      border-radius: 6px;
+                    "
+                  >
+                    CR
+                  </div>
+                  <div>
+                    <div style="font-size: 18px; font-weight: 700">
+                      Carlos Rodríguez
+                    </div>
+                    <div style="font-size: 12px; color: var(--red)">
+                      ESC-001
+                    </div>
+                    <div style="font-size: 12px; color: var(--gray)">
+                      carlos@email.com
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 14px;
+                  "
+                >
+                  <div
+                    class="stat-card"
+                    style="padding: 16px; text-align: center"
+                  >
+                    <div style="font-size: 20px; margin-bottom: 4px">⚖️</div>
+                    <div
+                      style="
+                        font-family: &quot;Anton&quot;, sans-serif;
+                        font-size: 28px;
+                        color: var(--red);
+                      "
+                    >
+                      78
+                    </div>
+                    <div
+                      style="
+                        font-size: 10px;
+                        color: var(--gray);
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                      "
+                    >
+                      kg
+                    </div>
+                  </div>
+                  <div
+                    class="stat-card"
+                    style="padding: 16px; text-align: center"
+                  >
+                    <div style="font-size: 20px; margin-bottom: 4px">📏</div>
+                    <div
+                      style="
+                        font-family: &quot;Anton&quot;, sans-serif;
+                        font-size: 28px;
+                        color: var(--red);
+                      "
+                    >
+                      1.75
+                    </div>
+                    <div
+                      style="
+                        font-size: 10px;
+                        color: var(--gray);
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                      "
+                    >
+                      m
+                    </div>
+                  </div>
+                  <div
+                    class="stat-card"
+                    style="padding: 16px; text-align: center"
+                  >
+                    <div style="font-size: 20px; margin-bottom: 4px">🎯</div>
+                    <div
+                      style="font-size: 13px; font-weight: 700; margin-top: 4px"
+                    >
+                      Definición
+                    </div>
+                    <div
+                      style="
+                        font-size: 10px;
+                        color: var(--gray);
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                      "
+                    >
+                      Meta
+                    </div>
+                  </div>
+                  <div
+                    class="stat-card"
+                    style="padding: 16px; text-align: center"
+                  >
+                    <div style="font-size: 20px; margin-bottom: 4px">👤</div>
+                    <div
+                      style="font-size: 13px; font-weight: 700; margin-top: 4px"
+                    >
+                      Luis M.
+                    </div>
+                    <div
+                      style="
+                        font-size: 10px;
+                        color: var(--gray);
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                      "
+                    >
+                      Entrenador
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="ct-rutina" style="display: none">
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">💪 Rutina — Definición 8 Semanas</span
+                ><span class="badge b-red">Semana 3/8</span>
+              </div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Día</th>
+                      <th>Grupo</th>
+                      <th>Ejercicios</th>
+                      <th>Series×Reps</th>
+                      <th>Descanso</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Lunes</strong></td>
+                      <td>Pecho + Tríceps</td>
+                      <td>Press banca · Fondos · Extensiones</td>
+                      <td>4×12</td>
+                      <td>60 seg</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Martes</strong></td>
+                      <td>Espalda + Bíceps</td>
+                      <td>Jalón · Remo cable · Curl barra</td>
+                      <td>4×12</td>
+                      <td>60 seg</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Miércoles</strong></td>
+                      <td>Cardio</td>
+                      <td>Caminadora 30 min · Elíptica</td>
+                      <td>—</td>
+                      <td>—</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Jueves</strong></td>
+                      <td>Piernas</td>
+                      <td>Sentadilla · Prensa · Femoral</td>
+                      <td>4×15</td>
+                      <td>90 seg</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Viernes</strong></td>
+                      <td>Hombros + Core</td>
+                      <td>Press militar · Laterales · Plancha</td>
+                      <td>3×15</td>
+                      <td>45 seg</td>
+                    </tr>
+                    <tr>
+                      <td style="color: var(--gray)">Sáb/Dom</td>
+                      <td style="color: var(--gray)">Descanso</td>
+                      <td style="color: var(--gray)">Recuperación activa</td>
+                      <td>—</td>
+                      <td>—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div id="ct-pagos" style="display: none">
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">💰 Historial de Pagos</span>
+              </div>
+              <div class="card-body">
+                <div
+                  style="
+                    border-bottom: 1px solid var(--dark3);
+                    padding: 14px 0;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-weight: 700">Membresía Trimestral</div>
+                    <div style="font-size: 12px; color: var(--gray)">
+                      15 Feb 2025 · Tarjeta
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div
+                      style="
+                        font-family: &quot;Anton&quot;, sans-serif;
+                        font-size: 26px;
+                        color: var(--red);
+                      "
+                    >
+                      $1,200
+                    </div>
+                    <span class="badge b-active">Pagado</span>
+                  </div>
+                </div>
+                <div
+                  style="
+                    border-bottom: 1px solid var(--dark3);
+                    padding: 14px 0;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-weight: 700">Membresía Trimestral</div>
+                    <div style="font-size: 12px; color: var(--gray)">
+                      15 Nov 2024 · Transferencia
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div
+                      style="
+                        font-family: &quot;Anton&quot;, sans-serif;
+                        font-size: 26px;
+                        color: var(--red);
+                      "
+                    >
+                      $1,200
+                    </div>
+                    <span class="badge b-active">Pagado</span>
+                  </div>
+                </div>
+                <div
+                  style="
+                    padding: 14px 0;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-weight: 700">Membresía Mensual</div>
+                    <div style="font-size: 12px; color: var(--gray)">
+                      15 Ago 2024 · Efectivo
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div
+                      style="
+                        font-family: &quot;Anton&quot;, sans-serif;
+                        font-size: 26px;
+                        color: var(--red);
+                      "
+                    >
+                      $450
+                    </div>
+                    <span class="badge b-active">Pagado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: DASHBOARD -->
+      <div id="page-dashboard" class="page">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-val" id="stat-activos">247</div>
+            <div class="stat-label">Miembros Activos</div>
+            <div class="stat-sub up">↑ +12 este mes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-val">18</div>
+            <div class="stat-label">Vencen en 7 días</div>
+            <div class="stat-sub warn">Requieren renovación</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-val">$48.5K</div>
+            <div class="stat-label">Ingresos del Mes</div>
+            <div class="stat-sub up">↑ +8% vs anterior</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-val">892</div>
+            <div class="stat-label">Visitas este Mes</div>
+            <div class="stat-sub up">~30 / día</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">⚠️ Vencen en 7 días</span
+              ><button class="btn btn-outline btn-sm" onclick="nav('miembros')">
+                Ver Todos
+              </button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Miembro</th>
+                    <th>Plan</th>
+                    <th>Vence en</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="mem-cell">
+                        <div class="av">MG</div>
+                        <div>
+                          <div class="mem-name">María García</div>
+                          <div class="mem-id">ESC-043</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Mensual</td>
+                    <td><span class="badge b-soon">3 días</span></td>
+                    <td>
+                      <button
+                        class="btn btn-red btn-sm"
+                        onclick="
+                          notif('✅', 'Membresía de María García renovada')
+                        "
+                      >
+                        Renovar
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="mem-cell">
+                        <div class="av">JL</div>
+                        <div>
+                          <div class="mem-name">Juan López</div>
+                          <div class="mem-id">ESC-012</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Trimestral</td>
+                    <td><span class="badge b-soon">5 días</span></td>
+                    <td>
+                      <button
+                        class="btn btn-red btn-sm"
+                        onclick="
+                          notif('✅', 'Membresía de Juan López renovada')
+                        "
+                      >
+                        Renovar
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="mem-cell">
+                        <div class="av">PR</div>
+                        <div>
+                          <div class="mem-name">Pedro Ramos</div>
+                          <div class="mem-id">ESC-089</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Mensual</td>
+                    <td><span class="badge b-soon">7 días</span></td>
+                    <td>
+                      <button
+                        class="btn btn-red btn-sm"
+                        onclick="
+                          notif('✅', 'Membresía de Pedro Ramos renovada')
+                        "
+                      >
+                        Renovar
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">📊 Distribución</span>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: 18px">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 5px;
+                    font-size: 13px;
+                  "
+                >
+                  <span>Mensual</span
+                  ><span style="font-weight: 700; color: var(--red)">142</span>
+                </div>
+                <div class="prog">
+                  <div class="prog-fill" style="width: 57%"></div>
+                </div>
+              </div>
+              <div style="margin-bottom: 18px">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 5px;
+                    font-size: 13px;
+                  "
+                >
+                  <span>Trimestral</span
+                  ><span style="font-weight: 700; color: var(--red)">79</span>
+                </div>
+                <div class="prog">
+                  <div class="prog-fill" style="width: 32%"></div>
+                </div>
+              </div>
+              <div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 5px;
+                    font-size: 13px;
+                  "
+                >
+                  <span>Anual</span
+                  ><span style="font-weight: 700; color: var(--red)">26</span>
+                </div>
+                <div class="prog">
+                  <div class="prog-fill" style="width: 11%"></div>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-top: 24px;
+                  padding-top: 18px;
+                  border-top: 1px solid var(--dark3);
+                "
+              >
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="width: 100%"
+                  onclick="exportCSV('miembros')"
+                >
+                  ⬇️ Exportar CSV
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: MIEMBROS -->
+      <div id="page-miembros" class="page">
+        <div
+          style="
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+          "
+        >
+          <div class="search-wrap" style="flex: 1; max-width: 320px">
+            <span style="color: var(--gray)">🔍</span
+            ><input
+              type="text"
+              placeholder="Buscar nombre o ID..."
+              oninput="filterM(this.value)"
+            />
+          </div>
+          <select
+            onchange="filterMStatus(this.value)"
+            style="
+              background: var(--dark2);
+              border: 1px solid var(--dark3);
+              border-radius: 4px;
+              padding: 10px 14px;
+              color: var(--white);
+              font-family: &quot;DM Sans&quot;, sans-serif;
+              outline: none;
+              font-size: 13px;
+            "
+          >
+            <option value="">Todos</option>
+            <option value="active">Activos</option>
+            <option value="soon">Por vencer</option>
+            <option value="expired">Vencidos</option>
+          </select>
+          <button class="btn btn-red" onclick="openMod('mod-miembro')">
+            + Nuevo Miembro
+          </button>
+          <button class="btn btn-outline" onclick="exportCSV('miembros')">
+            ⬇️ CSV
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">👥 Miembros</span
+            ><span style="font-size: 12px; color: var(--gray)" id="m-count"
+              >0 registros</span
+            >
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Miembro</th>
+                  <th>Plan</th>
+                  <th>Inicio</th>
+                  <th>Vencimiento</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="m-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: PAGOS -->
+      <div id="page-pagos" class="page">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-val">$48.5K</div>
+            <div class="stat-label">Cobrado este mes</div>
+            <div class="stat-sub up">↑ 8%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-val">$6.3K</div>
+            <div class="stat-label">Pendiente</div>
+            <div class="stat-sub warn">18 miembros</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-val">$545K</div>
+            <div class="stat-label">Total del Año</div>
+            <div class="stat-sub up">↑ 22%</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">💰 Registro de Pagos</span>
+            <div style="display: flex; gap: 10px">
+              <button
+                class="btn btn-outline btn-sm"
+                onclick="exportCSV('pagos')"
+              >
+                ⬇️ CSV</button
+              ><button class="btn btn-red btn-sm" onclick="openMod('mod-pago')">
+                + Registrar
+              </button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Miembro</th>
+                  <th>Concepto</th>
+                  <th>Monto</th>
+                  <th>Fecha</th>
+                  <th>Método</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="p-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: ENTRENADORES -->
+      <div id="page-entrenadores" class="page">
+        <div
+          style="display: flex; justify-content: flex-end; margin-bottom: 20px"
+        >
+          <button class="btn btn-red" onclick="openMod('mod-entrenador')">
+            + Nuevo Entrenador
+          </button>
+        </div>
+        <div class="trainers-grid" id="tr-grid"></div>
+      </div>
+
+      <!-- PAGE: RUTINAS -->
+      <div id="page-rutinas" class="page">
+        <div
+          style="display: flex; justify-content: flex-end; margin-bottom: 20px"
+        >
+          <button class="btn btn-red" onclick="openMod('mod-rutina')">
+            + Nueva Rutina
+          </button>
+        </div>
+        <div class="rut-grid" id="rut-grid"></div>
+      </div>
+
+      <!-- PAGE: CONFIG -->
+      <div id="page-config" class="page">
+        <div class="setup-box">
+          <h3>🗄️ Conexión a Supabase (Gratuito)</h3>
+          <p>
+            Crea tu cuenta gratis en
+            <strong style="color: var(--white)">supabase.com</strong> → crea un
+            proyecto → copia tu URL y API Key aquí. Los datos de miembros y
+            pagos se guardarán de forma permanente.
+          </p>
+          <div class="input-row">
+            <div class="fg" style="flex: 2">
+              <label>URL del Proyecto</label
+              ><input
+                type="text"
+                id="sb-url"
+                placeholder="https://xxxx.supabase.co"
+              />
+            </div>
+            <div class="fg" style="flex: 2">
+              <label>API Key (anon/public)</label
+              ><input type="text" id="sb-key" placeholder="eyJhbGciOi..." />
+            </div>
+            <button
+              class="btn btn-red"
+              onclick="connectSB()"
+              style="height: 42px; align-self: flex-end; white-space: nowrap"
+            >
+              Conectar BD
+            </button>
+          </div>
+          <div
+            id="sb-result"
+            style="margin-top: 14px; font-size: 13px; color: var(--gray)"
+          ></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">📋 SQL — Crear Tablas en Supabase</span
+            ><button class="btn btn-outline btn-sm" onclick="copySQL()">
+              📋 Copiar
+            </button>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 12px; color: var(--gray); margin-bottom: 14px">
+              Pega este SQL en el
+              <strong style="color: var(--silver)">SQL Editor</strong> de tu
+              proyecto Supabase y ejecútalo:
+            </p>
+            <pre
+              id="sql-block"
+              style="
+                background: var(--dark3);
+                border-radius: 6px;
+                padding: 18px;
+                font-size: 11px;
+                color: var(--silver);
+                overflow-x: auto;
+                line-height: 1.9;
+                border: 1px solid var(--dark3);
+              "
+            >
+-- ═══ ELITE SPORT CLUB — Tablas Supabase ═══
+ 
+CREATE TABLE miembros (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  codigo      TEXT UNIQUE,           -- ESC-001
+  nombre      TEXT NOT NULL,
+  email       TEXT,
+  telefono    TEXT,
+  plan        TEXT,                  -- 'Mensual' | 'Trimestral' | 'Anual'
+  inicio      DATE,
+  vencimiento DATE,
+  estado      TEXT DEFAULT 'active', -- 'active' | 'soon' | 'expired'
+  peso        NUMERIC,
+  altura      NUMERIC,
+  entrenador  TEXT,
+  objetivo    TEXT,
+  notas       TEXT,
+  created_at  TIMESTAMPTZ DEFAULT now()
+);
+ 
+CREATE TABLE pagos (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  miembro_id  UUID REFERENCES miembros(id) ON DELETE SET NULL,
+  nombre_miembro TEXT,
+  concepto    TEXT,
+  monto       NUMERIC NOT NULL,
+  metodo      TEXT,                  -- 'Efectivo' | 'Tarjeta' | 'Transferencia'
+  fecha       DATE DEFAULT CURRENT_DATE,
+  estado      TEXT DEFAULT 'Pagado',
+  notas       TEXT,
+  created_at  TIMESTAMPTZ DEFAULT now()
+);
+ 
+CREATE TABLE entrenadores (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  nombre      TEXT NOT NULL,
+  rol         TEXT,
+  especialidad TEXT,
+  telefono    TEXT,
+  email       TEXT,
+  certificaciones TEXT,
+  created_at  TIMESTAMPTZ DEFAULT now()
+);
+ 
+CREATE TABLE rutinas (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  nombre      TEXT NOT NULL,
+  nivel       TEXT,                  -- 'Principiante' | 'Intermedio' | 'Avanzado'
+  objetivo    TEXT,
+  entrenador  TEXT,
+  semanas     INTEGER,
+  descripcion TEXT,
+  created_at  TIMESTAMPTZ DEFAULT now()
+);
+ 
+CREATE TABLE clases (
+  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  nombre      TEXT,
+  tipo        TEXT,
+  dia         TEXT,
+  hora        TIME,
+  duracion    INTEGER,
+  entrenador  TEXT,
+  cupo        INTEGER,
+  created_at  TIMESTAMPTZ DEFAULT now()
+);
+ 
+-- Habilitar acceso público (ajusta según tus políticas de seguridad)
+ALTER TABLE miembros    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE pagos       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE entrenadores ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rutinas     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE clases      ENABLE ROW LEVEL SECURITY;</pre
+            >
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">📊 Exportar a Excel / CSV</span>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 13px; color: var(--gray); margin-bottom: 18px">
+              Descarga los datos actuales como CSV — abre con Excel o Google
+              Sheets.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <button class="btn btn-outline" onclick="exportCSV('miembros')">
+                ⬇️ Miembros
+              </button>
+              <button class="btn btn-outline" onclick="exportCSV('pagos')">
+                ⬇️ Pagos
+              </button>
+              <button
+                class="btn btn-outline"
+                onclick="exportCSV('entrenadores')"
+              >
+                ⬇️ Entrenadores
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /main -->
+
+    <!-- MODALS -->
+    <div class="overlay" id="mod-miembro">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>➕ Nuevo Miembro</h2>
+          <button class="modal-x" onclick="closeMod('mod-miembro')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="fg">
+              <label>Nombre Completo</label
+              ><input type="text" id="nm-n" placeholder="Nombre completo" />
+            </div>
+            <div class="fg">
+              <label>Email</label
+              ><input type="email" id="nm-e" placeholder="correo@email.com" />
+            </div>
+            <div class="fg">
+              <label>Teléfono</label
+              ><input type="tel" id="nm-t" placeholder="871 000 0000" />
+            </div>
+            <div class="fg">
+              <label>Fecha Nacimiento</label><input type="date" id="nm-d" />
+            </div>
+            <div class="fg">
+              <label>Plan</label
+              ><select id="nm-pl">
+                <option value="Mensual">Mensual — $450</option>
+                <option value="Trimestral">Trimestral — $1,200</option>
+                <option value="Anual">Anual — $4,200</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Fecha de Inicio</label><input type="date" id="nm-i" />
+            </div>
+            <div class="fg">
+              <label>Peso (kg)</label
+              ><input type="number" id="nm-pe" placeholder="70" />
+            </div>
+            <div class="fg">
+              <label>Entrenador</label
+              ><select id="nm-en">
+                <option>Luis Morales</option>
+                <option>Miguel Ángel Torres</option>
+                <option>Laura Sánchez</option>
+                <option>Omar Ramírez</option>
+                <option>Ana Pérez</option>
+                <option>Karla Vega</option>
+              </select>
+            </div>
+            <div class="fg full">
+              <label>Objetivo / Notas</label
+              ><textarea
+                rows="3"
+                id="nm-no"
+                placeholder="Meta, condición especial..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeMod('mod-miembro')">
+            Cancelar</button
+          ><button class="btn btn-red" onclick="saveMiembro()">
+            Registrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="mod-pago">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>💰 Registrar Pago</h2>
+          <button class="modal-x" onclick="closeMod('mod-pago')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="fg full">
+              <label>Miembro</label
+              ><input
+                type="text"
+                id="p-m"
+                placeholder="Nombre del miembro..."
+              />
+            </div>
+            <div class="fg">
+              <label>Concepto</label
+              ><select id="p-c">
+                <option>Membresía Mensual</option>
+                <option>Membresía Trimestral</option>
+                <option>Membresía Anual</option>
+                <option>Clase Individual</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Monto ($)</label
+              ><input type="number" id="p-mo" placeholder="450" />
+            </div>
+            <div class="fg">
+              <label>Método</label
+              ><select id="p-me">
+                <option>Efectivo</option>
+                <option>Tarjeta</option>
+                <option>Transferencia</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Fecha</label><input type="date" id="p-f" />
+            </div>
+            <div class="fg full">
+              <label>Notas</label
+              ><input type="text" id="p-no" placeholder="Observaciones..." />
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeMod('mod-pago')">
+            Cancelar</button
+          ><button class="btn btn-red" onclick="savePago()">Registrar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="mod-clase">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>📅 Nueva Clase</h2>
+          <button class="modal-x" onclick="closeMod('mod-clase')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="fg">
+              <label>Nombre</label
+              ><input type="text" placeholder="Box, Yoga, HIIT..." />
+            </div>
+            <div class="fg">
+              <label>Tipo</label
+              ><select>
+                <option>Fuerza</option>
+                <option>Cardio</option>
+                <option>Yoga</option>
+                <option>Cycling</option>
+                <option>Box</option>
+                <option>Pilates</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Día</label
+              ><select>
+                <option>Lunes</option>
+                <option>Martes</option>
+                <option>Miércoles</option>
+                <option>Jueves</option>
+                <option>Viernes</option>
+                <option>Sábado</option>
+                <option>Domingo</option>
+              </select>
+            </div>
+            <div class="fg"><label>Hora</label><input type="time" /></div>
+            <div class="fg">
+              <label>Duración (min)</label
+              ><input type="number" placeholder="60" />
+            </div>
+            <div class="fg">
+              <label>Cupo</label><input type="number" placeholder="20" />
+            </div>
+            <div class="fg full">
+              <label>Entrenador</label
+              ><select>
+                <option>Luis Morales</option>
+                <option>Miguel Ángel Torres</option>
+                <option>Laura Sánchez</option>
+                <option>Omar Ramírez</option>
+                <option>Ana Pérez</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeMod('mod-clase')">
+            Cancelar</button
+          ><button
+            class="btn btn-red"
+            onclick="
+              closeMod('mod-clase');
+              notif('✅', 'Clase agregada al horario');
+            "
+          >
+            Guardar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="mod-entrenador">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>🏋️ Nuevo Entrenador</h2>
+          <button class="modal-x" onclick="closeMod('mod-entrenador')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="fg">
+              <label>Nombre</label
+              ><input type="text" id="e-n" placeholder="Nombre completo" />
+            </div>
+            <div class="fg">
+              <label>Rol</label
+              ><input
+                type="text"
+                id="e-r"
+                placeholder="Head Trainer, Box Coach..."
+              />
+            </div>
+            <div class="fg">
+              <label>Especialidad</label
+              ><input type="text" id="e-s" placeholder="Fuerza, Cardio..." />
+            </div>
+            <div class="fg">
+              <label>Teléfono</label
+              ><input type="tel" id="e-t" placeholder="871 000 0000" />
+            </div>
+            <div class="fg full">
+              <label>Certificaciones</label
+              ><textarea
+                rows="3"
+                id="e-c"
+                placeholder="Certificaciones, experiencia..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeMod('mod-entrenador')">
+            Cancelar</button
+          ><button class="btn btn-red" onclick="saveEntrenador()">
+            Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="mod-rutina">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>📋 Nueva Rutina</h2>
+          <button class="modal-x" onclick="closeMod('mod-rutina')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="fg">
+              <label>Nombre</label
+              ><input
+                type="text"
+                id="r-n"
+                placeholder="Definición 8 semanas..."
+              />
+            </div>
+            <div class="fg">
+              <label>Nivel</label
+              ><select id="r-nv">
+                <option>Principiante</option>
+                <option>Intermedio</option>
+                <option>Avanzado</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Objetivo</label
+              ><select id="r-o">
+                <option>Pérdida de Peso</option>
+                <option>Ganancia Muscular</option>
+                <option>Definición</option>
+                <option>Resistencia</option>
+                <option>Fuerza</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Duración (semanas)</label
+              ><input type="number" id="r-s" placeholder="8" />
+            </div>
+            <div class="fg full">
+              <label>Entrenador</label
+              ><select id="r-e">
+                <option>Luis Morales</option>
+                <option>Miguel Ángel Torres</option>
+                <option>Laura Sánchez</option>
+              </select>
+            </div>
+            <div class="fg full">
+              <label>Descripción</label
+              ><textarea
+                rows="3"
+                id="r-d"
+                placeholder="Descripción general..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeMod('mod-rutina')">
+            Cancelar</button
+          ><button class="btn btn-red" onclick="saveRutina()">Crear</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ── DATA ──
+      let SB_URL = "",
+        SB_KEY = "",
+        SB_OK = false;
+      let members = [
+        {
+          id: "ESC-001",
+          name: "Carlos Rodríguez",
+          email: "carlos@email.com",
+          tel: "871-001-0001",
+          plan: "Trimestral",
+          inicio: "2025-02-15",
+          vence: "2025-05-15",
+          status: "active",
+          peso: 78,
+          entrenador: "Luis Morales",
+        },
+        {
+          id: "ESC-012",
+          name: "Juan López",
+          email: "juan@email.com",
+          tel: "871-002-0002",
+          plan: "Trimestral",
+          inicio: "2025-02-08",
+          vence: "2025-04-04",
+          status: "soon",
+          peso: 82,
+          entrenador: "Miguel Ángel Torres",
+        },
+        {
+          id: "ESC-043",
+          name: "María García",
+          email: "maria@email.com",
+          tel: "871-003-0003",
+          plan: "Mensual",
+          inicio: "2025-03-01",
+          vence: "2025-04-01",
+          status: "soon",
+          peso: 62,
+          entrenador: "Laura Sánchez",
+        },
+        {
+          id: "ESC-089",
+          name: "Pedro Ramos",
+          email: "pedro@email.com",
+          tel: "871-004-0004",
+          plan: "Mensual",
+          inicio: "2025-03-08",
+          vence: "2025-04-05",
+          status: "soon",
+          peso: 90,
+          entrenador: "Luis Morales",
+        },
+        {
+          id: "ESC-102",
+          name: "Ana Martínez",
+          email: "ana@email.com",
+          tel: "871-005-0005",
+          plan: "Anual",
+          inicio: "2025-01-10",
+          vence: "2026-01-10",
+          status: "active",
+          peso: 58,
+          entrenador: "Ana Pérez",
+        },
+        {
+          id: "ESC-155",
+          name: "Roberto Silva",
+          email: "roberto@email.com",
+          tel: "871-006-0006",
+          plan: "Mensual",
+          inicio: "2024-12-01",
+          vence: "2025-01-01",
+          status: "expired",
+          peso: 88,
+          entrenador: "Luis Morales",
+        },
+        {
+          id: "ESC-200",
+          name: "Luisa Hernández",
+          email: "luisa@email.com",
+          tel: "871-007-0007",
+          plan: "Trimestral",
+          inicio: "2025-03-15",
+          vence: "2025-06-15",
+          status: "active",
+          peso: 65,
+          entrenador: "Laura Sánchez",
+        },
+        {
+          id: "ESC-211",
+          name: "Diego Torres",
+          email: "diego@email.com",
+          tel: "871-008-0008",
+          plan: "Mensual",
+          inicio: "2025-03-20",
+          vence: "2025-04-20",
+          status: "active",
+          peso: 75,
+          entrenador: "Omar Ramírez",
+        },
+      ];
+      let payments = [
+        {
+          member: "Carlos Rodríguez",
+          concept: "Membresía Trimestral",
+          monto: 1200,
+          date: "15 Feb 2025",
+          metodo: "Tarjeta",
+          status: "Pagado",
+        },
+        {
+          member: "Ana Martínez",
+          concept: "Membresía Anual",
+          monto: 4200,
+          date: "10 Ene 2025",
+          metodo: "Transferencia",
+          status: "Pagado",
+        },
+        {
+          member: "María García",
+          concept: "Membresía Mensual",
+          monto: 450,
+          date: "01 Mar 2025",
+          metodo: "Efectivo",
+          status: "Pagado",
+        },
+        {
+          member: "Juan López",
+          concept: "Membresía Trimestral",
+          monto: 1200,
+          date: "08 Feb 2025",
+          metodo: "Tarjeta",
+          status: "Pagado",
+        },
+        {
+          member: "Roberto Silva",
+          concept: "Membresía Mensual",
+          monto: 450,
+          date: "01 Dic 2024",
+          metodo: "Efectivo",
+          status: "Vencido",
+        },
+        {
+          member: "Luisa Hernández",
+          concept: "Membresía Trimestral",
+          monto: 1200,
+          date: "15 Mar 2025",
+          metodo: "Tarjeta",
+          status: "Pagado",
+        },
+      ];
+      let trainers = [
+        {
+          name: "Luis Morales",
+          rol: "Head Trainer",
+          spec: "Fuerza · Hipertrofia · Nutrición",
+        },
+        {
+          name: "Miguel Ángel Torres",
+          rol: "Box & MMA Coach",
+          spec: "Box · Muay Thai · Defensa personal",
+        },
+        {
+          name: "Laura Sánchez",
+          rol: "Cardio & HIIT",
+          spec: "Cardio · HIIT · Pérdida de peso",
+        },
+        {
+          name: "Ana Pérez",
+          rol: "Yoga & Pilates",
+          spec: "Hatha Yoga · Pilates · Meditación",
+        },
+        {
+          name: "Omar Ramírez",
+          rol: "Cycling Coach",
+          spec: "Cycling indoor · Resistencia",
+        },
+        {
+          name: "Karla Vega",
+          rol: "Funcional",
+          spec: "Crossfit · Movimiento funcional",
+        },
+      ];
+      let rutinas = [
+        {
+          name: "Definición 8 Semanas",
+          nivel: "Avanzado",
+          objetivo: "Definición",
+          entrenador: "Luis Morales",
+          semanas: 8,
+          miembros: 12,
+        },
+        {
+          name: "Pérdida de Peso Básica",
+          nivel: "Principiante",
+          objetivo: "Pérdida de Peso",
+          entrenador: "Laura Sánchez",
+          semanas: 12,
+          miembros: 28,
+        },
+        {
+          name: "Ganancia Muscular Pro",
+          nivel: "Intermedio",
+          objetivo: "Ganancia Muscular",
+          entrenador: "Luis Morales",
+          semanas: 10,
+          miembros: 19,
+        },
+        {
+          name: "Box & Cardio Combo",
+          nivel: "Intermedio",
+          objetivo: "Resistencia",
+          entrenador: "Miguel Ángel Torres",
+          semanas: 6,
+          miembros: 8,
+        },
+        {
+          name: "Yoga & Flexibilidad",
+          nivel: "Principiante",
+          objetivo: "Bienestar",
+          entrenador: "Ana Pérez",
+          semanas: 8,
+          miembros: 15,
+        },
+      ];
+      const schedule = [
+        {
+          day: "Lunes",
+          cls: [
+            { n: "🥊 Box", t: "7:00–8:00AM", tr: "Miguel A.", type: "box" },
+            {
+              n: "🏃 Cardio",
+              t: "6:00–7:00PM",
+              tr: "Laura S.",
+              type: "cardio",
+            },
+          ],
+        },
+        {
+          day: "Martes",
+          cls: [
+            { n: "🧘 Yoga", t: "8:00–9:00AM", tr: "Ana P.", type: "yoga" },
+            { n: "💪 Fuerza", t: "7:00–8:00PM", tr: "Luis M.", type: "" },
+          ],
+        },
+        {
+          day: "Miércoles",
+          cls: [
+            {
+              n: "🚴 Cycling",
+              t: "6:30–7:30AM",
+              tr: "Omar R.",
+              type: "cycling",
+            },
+            {
+              n: "🌿 Pilates",
+              t: "5:30–6:30PM",
+              tr: "Ana P.",
+              type: "pilates",
+            },
+          ],
+        },
+        {
+          day: "Jueves",
+          cls: [
+            {
+              n: "🥊 Box Avz.",
+              t: "7:00–8:00AM",
+              tr: "Miguel A.",
+              type: "box",
+            },
+            { n: "⚡ HIIT", t: "6:30–7:30PM", tr: "Laura S.", type: "cardio" },
+          ],
+        },
+        {
+          day: "Viernes",
+          cls: [
+            { n: "🧘 Yoga", t: "8:00–9:00AM", tr: "Ana P.", type: "yoga" },
+            {
+              n: "🚴 Cycling",
+              t: "6:00–7:00PM",
+              tr: "Omar R.",
+              type: "cycling",
+            },
+          ],
+        },
+        {
+          day: "Sábado",
+          cls: [
+            { n: "💪 Fuerza", t: "8:00–9:30AM", tr: "Luis M.", type: "" },
+            {
+              n: "🌿 Pilates",
+              t: "10:00–11:00AM",
+              tr: "Ana P.",
+              type: "pilates",
+            },
+          ],
+        },
+        {
+          day: "Domingo",
+          cls: [
+            {
+              n: "🏃 Cardio",
+              t: "9:00–10:00AM",
+              tr: "Laura S.",
+              type: "cardio",
+            },
+          ],
+        },
+      ];
+      const titles = {
+        inicio: "Inicio",
+        galeria: "Galería & Info",
+        horarios: "Horarios",
+        portal: "Portal del Cliente",
+        dashboard: "Dashboard",
+        miembros: "Miembros",
+        pagos: "Pagos",
+        entrenadores: "Entrenadores",
+        rutinas: "Rutinas",
+        config: "Configuración BD",
+      };
+
+      function nav(p) {
+        document
+          .querySelectorAll(".page")
+          .forEach((x) => x.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((x) => x.classList.remove("active"));
+        document.getElementById("page-" + p).classList.add("active");
+        document.querySelectorAll(".nav-link").forEach((x) => {
+          if ((x.getAttribute("onclick") || "").includes("'" + p + "'"))
+            x.classList.add("active");
+        });
+        document.getElementById("page-title").textContent = titles[p] || p;
+        if (p === "miembros") renderM(members);
+        if (p === "pagos") renderP();
+        if (p === "entrenadores") renderT();
+        if (p === "rutinas") renderR();
+        if (p === "horarios") renderSched();
+        if (window.innerWidth <= 860)
+          document.getElementById("sidebar").classList.remove("open");
+      }
+
+      function renderSched() {
+        document.getElementById("sched-grid").innerHTML = schedule
+          .map(
+            (d) =>
+              `<div class="day-col"><div class="day-hdr">${d.day.slice(0, 3).toUpperCase()}</div>${d.cls.map((c) => `<div class="cls-block ${c.type}" onclick="reserveClass(this,'${c.n}')"><div class="cls-name">${c.n}</div><div class="cls-time">${c.t}</div><div class="cls-trainer">${c.tr}</div></div>`).join("")}</div>`,
+          )
+          .join("");
+      }
+
+      function reserveClass(el, name) {
+        if (el.dataset.r) {
+          notif("ℹ️", "Ya reservaste esta clase");
+          return;
+        }
+        el.dataset.r = "1";
+        el.classList.add("reserved");
+        el.innerHTML += `<div style="font-size:9px;color:var(--red);font-weight:700;margin-top:4px;letter-spacing:1px">✓ RESERVADA</div>`;
+        notif("✅", "Reservaste: " + name.replace(/^\S+\s/, ""));
+      }
+
+      function renderM(data) {
+        document.getElementById("m-tbody").innerHTML = data
+          .map((m) => {
+            const ini = m.name
+              .split(" ")
+              .map((w) => w[0])
+              .join("")
+              .slice(0, 2);
+            const bc =
+              m.status === "active"
+                ? "b-active"
+                : m.status === "soon"
+                  ? "b-soon"
+                  : "b-expired";
+            const bl =
+              m.status === "active"
+                ? "Activo"
+                : m.status === "soon"
+                  ? "Por vencer"
+                  : "Vencido";
+            return `<tr><td><div class="mem-cell"><div class="av">${ini}</div><div><div class="mem-name">${m.name}</div><div class="mem-id">${m.id}</div></div></div></td><td><span class="badge b-red">${m.plan}</span></td><td style="font-size:12px;color:var(--silver)">${m.inicio}</td><td style="font-size:12px;color:var(--silver)">${m.vence}</td><td><span class="badge ${bc}">${bl}</span></td><td><div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm">✏️</button><button class="btn btn-red btn-sm" onclick="notif('✅','Membresía renovada')">Renovar</button></div></td></tr>`;
+          })
+          .join("");
+        document.getElementById("m-count").textContent =
+          data.length + " registros";
+      }
+
+      function filterM(q) {
+        renderM(
+          members.filter(
+            (m) =>
+              m.name.toLowerCase().includes(q.toLowerCase()) ||
+              m.id.toLowerCase().includes(q.toLowerCase()),
+          ),
+        );
+      }
+      function filterMStatus(s) {
+        renderM(s ? members.filter((m) => m.status === s) : members);
+      }
+
+      function renderP() {
+        document.getElementById("p-tbody").innerHTML = payments
+          .map((p) => {
+            const b = p.status === "Pagado" ? "b-active" : "b-expired";
+            return `<tr><td><strong>${p.member}</strong></td><td style="color:var(--silver)">${p.concept}</td><td><span style="font-family:'Anton',sans-serif;font-size:22px;color:var(--red)">$${p.monto.toLocaleString()}</span></td><td style="font-size:12px;color:var(--silver)">${p.date}</td><td>${p.metodo}</td><td><span class="badge ${b}">${p.status}</span></td></tr>`;
+          })
+          .join("");
+      }
+
+      function renderT() {
+        document.getElementById("tr-grid").innerHTML = trainers
+          .map((t) => {
+            const i = t.name
+              .split(" ")
+              .map((w) => w[0])
+              .join("")
+              .slice(0, 2);
+            return `<div class="tr-card"><div class="tr-av">${i}</div><div class="tr-name">${t.name}</div><div class="tr-role">${t.rol}</div><div class="tr-spec">${t.spec}</div><div style="margin-top:16px;display:flex;gap:8px"><button class="btn btn-ghost btn-sm" style="flex:1">✏️ Editar</button><button class="btn btn-red btn-sm" style="flex:1">📅 Horario</button></div></div>`;
+          })
+          .join("");
+      }
+
+      function renderR() {
+        const lc = {
+          Principiante: "#22C55E",
+          Intermedio: "#F59E0B",
+          Avanzado: "#EF4444",
+        };
+        document.getElementById("rut-grid").innerHTML = rutinas
+          .map(
+            (r) =>
+              `<div class="rut-card"><div class="rut-head"><div class="rut-name">${r.name}</div><span class="badge" style="background:rgba(255,255,255,.06);color:${lc[r.nivel] || "#fff"}">${r.nivel}</span></div><div class="rut-body"><div class="rut-row"><span>🎯 Objetivo</span><span>${r.objetivo}</span></div><div class="rut-row"><span>👤 Entrenador</span><span>${r.entrenador}</span></div><div class="rut-row"><span>📆 Duración</span><span>${r.semanas} semanas</span></div><div class="rut-row"><span>👥 Miembros</span><span>${r.miembros}</span></div><div style="margin-top:14px;display:flex;gap:8px"><button class="btn btn-ghost btn-sm" style="flex:1">Detalle</button><button class="btn btn-red btn-sm" style="flex:1">Asignar</button></div></div></div>`,
+          )
+          .join("");
+      }
+
+      function openMod(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeMod(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+      document.querySelectorAll(".overlay").forEach((o) =>
+        o.addEventListener("click", (e) => {
+          if (e.target === o) o.classList.remove("open");
+        }),
+      );
+
+      function saveMiembro() {
+        const n = document.getElementById("nm-n").value.trim();
+        if (!n) {
+          notif("⚠️", "Ingresa el nombre");
+          return;
+        }
+        const plan = document.getElementById("nm-pl").value;
+        const inicio =
+          document.getElementById("nm-i").value ||
+          new Date().toISOString().split("T")[0];
+        const d = new Date(inicio);
+        if (plan === "Mensual") d.setMonth(d.getMonth() + 1);
+        else if (plan === "Trimestral") d.setMonth(d.getMonth() + 3);
+        else d.setFullYear(d.getFullYear() + 1);
+        const m = {
+          id: "ESC-" + String(members.length + 1).padStart(3, "0"),
+          name: n,
+          email: document.getElementById("nm-e").value,
+          tel: document.getElementById("nm-t").value,
+          plan,
+          inicio,
+          vence: d.toISOString().split("T")[0],
+          status: "active",
+          peso: parseFloat(document.getElementById("nm-pe").value) || 0,
+          entrenador: document.getElementById("nm-en").value,
+        };
+        members.unshift(m);
+        if (SB_OK)
+          sbInsert("miembros", {
+            codigo: m.id,
+            nombre: m.name,
+            email: m.email,
+            telefono: m.tel,
+            plan: m.plan,
+            inicio: m.inicio,
+            vencimiento: m.vence,
+            estado: m.status,
+            peso: m.peso,
+            entrenador: m.entrenador,
+          });
+        closeMod("mod-miembro");
+        notif("✅", `"${n}" registrado`);
+        if (
+          document.getElementById("page-miembros").classList.contains("active")
+        )
+          renderM(members);
+      }
+
+      function savePago() {
+        const m = document.getElementById("p-m").value.trim();
+        const mo = parseFloat(document.getElementById("p-mo").value) || 0;
+        if (!m || !mo) {
+          notif("⚠️", "Completa los campos requeridos");
+          return;
+        }
+        const p = {
+          member: m,
+          concept: document.getElementById("p-c").value,
+          monto: mo,
+          date: new Date().toLocaleDateString("es-MX"),
+          metodo: document.getElementById("p-me").value,
+          status: "Pagado",
+        };
+        payments.unshift(p);
+        if (SB_OK)
+          sbInsert("pagos", {
+            nombre_miembro: m,
+            concepto: p.concept,
+            monto: mo,
+            metodo: p.metodo,
+            estado: "Pagado",
+          });
+        closeMod("mod-pago");
+        notif("💰", "Pago registrado");
+        if (document.getElementById("page-pagos").classList.contains("active"))
+          renderP();
+      }
+
+      function saveEntrenador() {
+        const n = document.getElementById("e-n").value.trim();
+        if (!n) {
+          notif("⚠️", "Ingresa el nombre");
+          return;
+        }
+        trainers.push({
+          name: n,
+          rol: document.getElementById("e-r").value,
+          spec: document.getElementById("e-s").value,
+        });
+        if (SB_OK)
+          sbInsert("entrenadores", {
+            nombre: n,
+            rol: document.getElementById("e-r").value,
+            especialidad: document.getElementById("e-s").value,
+          });
+        closeMod("mod-entrenador");
+        notif("🏋️", "Entrenador agregado");
+        renderT();
+      }
+
+      function saveRutina() {
+        const n = document.getElementById("r-n").value.trim();
+        if (!n) {
+          notif("⚠️", "Ingresa el nombre");
+          return;
+        }
+        rutinas.unshift({
+          name: n,
+          nivel: document.getElementById("r-nv").value,
+          objetivo: document.getElementById("r-o").value,
+          entrenador: document.getElementById("r-e").value,
+          semanas: parseInt(document.getElementById("r-s").value) || 8,
+          miembros: 0,
+        });
+        if (SB_OK)
+          sbInsert("rutinas", {
+            nombre: n,
+            nivel: document.getElementById("r-nv").value,
+          });
+        closeMod("mod-rutina");
+        notif("📋", "Rutina creada");
+        renderR();
+      }
+
+      function clientLogin() {
+        const id = document.getElementById("cl-id").value.trim();
+        if (!id) {
+          notif("⚠️", "Ingresa tu ID");
+          return;
+        }
+        document.getElementById("client-login-box").style.display = "none";
+        document.getElementById("client-panel").style.display = "block";
+        notif("👋", "¡Bienvenido, Carlos!");
+      }
+
+      function cTab(el, t) {
+        document
+          .querySelectorAll("#page-portal .tab")
+          .forEach((x) => x.classList.remove("active"));
+        ["ct-info", "ct-rutina", "ct-pagos"].forEach(
+          (id) => (document.getElementById(id).style.display = "none"),
+        );
+        el.classList.add("active");
+        document.getElementById(t).style.display = "block";
+      }
+
+      async function connectSB() {
+        SB_URL = document.getElementById("sb-url").value.trim();
+        SB_KEY = document.getElementById("sb-key").value.trim();
+
+        if (!SB_URL || !SB_KEY) {
+          notif("⚠️", "Ingresa URL y API Key");
+          return;
+        }
+
+        // 🔥 NUEVO: guardar en localStorage
+        localStorage.setItem("sb_url", SB_URL);
+        localStorage.setItem("sb_key", SB_KEY);
+
+        const r = document.getElementById("sb-result");
+        r.textContent = "⏳ Conectando...";
+
+        try {
+          const res = await fetch(`${SB_URL}/rest/v1/miembros?select=count`, {
+            headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
+          });
+
+          if (res.ok || res.status === 406) {
+            SB_OK = true;
+
+            document.getElementById("db-dot").classList.remove("off");
+            document.getElementById("db-text").textContent = "Supabase ✓";
+
+            r.innerHTML =
+              '<span style="color:#22C55E">✅ Conectado. Los datos se guardarán en Supabase automáticamente.</span>';
+
+            notif("✅", "¡Supabase conectado!");
+            loadFromSB();
+          } else {
+            r.innerHTML = `<span style="color:#EF4444">❌ Error ${res.status}. Verifica tus credenciales.</span>`;
+          }
+        } catch (e) {
+          r.innerHTML = `<span style="color:#EF4444">❌ ${e.message}</span>`;
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const url = localStorage.getItem("sb_url");
+        const key = localStorage.getItem("sb_key");
+
+        if (url && key) {
+          SB_URL = url;
+          SB_KEY = key;
+          SB_OK = true;
+
+          document.getElementById("db-dot").classList.remove("off");
+          document.getElementById("db-text").textContent = "Supabase ✓";
+
+          console.log("Reconectado automáticamente");
+        }
+      });
+
+      async function sbInsert(table, data) {
+        try {
+          await fetch(`${SB_URL}/rest/v1/${table}`, {
+            method: "POST",
+            headers: {
+              apikey: SB_KEY,
+              Authorization: "Bearer " + SB_KEY,
+              "Content-Type": "application/json",
+              Prefer: "return=minimal",
+            },
+            body: JSON.stringify(data),
+          });
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function loadFromSB() {
+        try {
+          const res = await fetch(
+            `${SB_URL}/rest/v1/miembros?select=*&order=created_at.desc`,
+            { headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY } },
+          );
+          if (res.ok) {
+            const data = await res.json();
+            if (data.length > 0) {
+              members = data.map((m) => ({
+                ...m,
+                id: m.codigo || m.id?.slice(0, 7) || "ESC-???",
+                name: m.nombre,
+                email: m.email,
+                tel: m.telefono,
+                plan: m.plan,
+                inicio: m.inicio,
+                vence: m.vencimiento,
+                status: m.estado,
+                peso: m.peso,
+                entrenador: m.entrenador,
+              }));
+              notif("📥", data.length + " miembros cargados");
+            }
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      function exportCSV(type = "miembros") {
+        let h, rows, fname;
+        if (type === "miembros") {
+          h = [
+            "ID",
+            "Nombre",
+            "Email",
+            "Teléfono",
+            "Plan",
+            "Inicio",
+            "Vencimiento",
+            "Estado",
+            "Peso(kg)",
+            "Entrenador",
+          ];
+          rows = members.map((m) => [
+            m.id,
+            m.name,
+            m.email,
+            m.tel,
+            m.plan,
+            m.inicio,
+            m.vence,
+            m.status,
+            m.peso,
+            m.entrenador,
+          ]);
+          fname = "miembros";
+        } else if (type === "pagos") {
+          h = ["Miembro", "Concepto", "Monto", "Fecha", "Método", "Estado"];
+          rows = payments.map((p) => [
+            p.member,
+            p.concept,
+            p.monto,
+            p.date,
+            p.metodo,
+            p.status,
+          ]);
+          fname = "pagos";
+        } else {
+          h = ["Nombre", "Rol", "Especialidad"];
+          rows = trainers.map((t) => [t.name, t.rol, t.spec]);
+          fname = "entrenadores";
+        }
+        const csv = [h, ...rows]
+          .map((r) =>
+            r.map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","),
+          )
+          .join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }),
+        );
+        a.download = `elite_sport_${fname}_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        notif("⬇️", "CSV descargado — abre con Excel");
+      }
+
+      function copySQL() {
+        navigator.clipboard.writeText(
+          document.getElementById("sql-block").textContent,
+        );
+        notif("📋", "SQL copiado");
+      }
+
+      function notif(icon, msg) {
+        const el = document.createElement("div");
+        el.className = "notif";
+        el.innerHTML = `<span style="font-size:18px">${icon}</span><span>${msg}</span>`;
+        document.body.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity .4s";
+          setTimeout(() => el.remove(), 400);
+        }, 3200);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const today = new Date().toISOString().split("T")[0];
+        document
+          .querySelectorAll("input[type=date]")
+          .forEach((i) => (i.value = today));
+        renderSched();
+      });
+    </script>
+  </body>
+</html>
